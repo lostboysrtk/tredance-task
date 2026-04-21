@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #0D1117;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbars ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── React Flow Overrides ─── */
+.react-flow__renderer {
+  background: #0D1117 !important;
+}
+
+.react-flow__background {
+  opacity: 0.4;
+}
+
+.react-flow__minimap {
+  background: #161B22 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.react-flow__controls-button {
+  background: #1C2333 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  fill: rgba(255, 255, 255, 0.6) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #2a3244 !important;
+  fill: rgba(255, 255, 255, 0.9) !important;
+}
+
+.react-flow__controls-button svg {
+  fill: inherit !important;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(255, 255, 255, 0.2) !important;
+  stroke-width: 2 !important;
+}
+
+.react-flow__connection-line {
+  stroke: #F97316 !important;
+  stroke-width: 2 !important;
+}
+
+.react-flow__handle {
+  transition: all 0.15s ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.5);
+}
+
+/* ─── Glassmorphism card utility ─── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+}
+
+.glass-card-hover:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ─── Form Styles ─── */
+.form-input {
+  @apply w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white
+         placeholder-white/30 outline-none transition-all
+         focus:border-brand-orange/50 focus:ring-1 focus:ring-brand-orange/20;
+}
+
+.form-select {
+  @apply w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white
+         outline-none transition-all appearance-none cursor-pointer
+         focus:border-brand-orange/50 focus:ring-1 focus:ring-brand-orange/20;
+}
+
+.form-label {
+  @apply text-xs font-medium text-white/50 uppercase tracking-wider mb-1.5 block;
+}
+
+/* ─── Palette drag items ─── */
+.palette-item {
+  @apply relative flex items-center gap-3 p-3 rounded-xl cursor-grab active:cursor-grabbing
+         bg-white/[0.03] border border-white/[0.06]
+         hover:bg-white/[0.06] hover:border-white/[0.12]
+         transition-all duration-200;
+}
+
+.palette-item:active {
+  transform: scale(0.97);
+}
+
+/* ─── Custom edge delete button ─── */
+.edge-delete-btn {
+  @apply w-5 h-5 rounded-full bg-red-500/80 text-white flex items-center justify-center
+         cursor-pointer hover:bg-red-500 hover:scale-110 transition-all;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* ─── Execution timeline ─── */
+.timeline-step {
+  @apply flex items-start gap-3 py-3 px-4 animate-fade-in;
+}
+
+.timeline-step + .timeline-step {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Sonner toast overrides ─── */
+[data-sonner-toaster] {
+  --normal-bg: #1C2333 !important;
+  --normal-border: rgba(255, 255, 255, 0.1) !important;
+  --normal-text: #fff !important;
+}
